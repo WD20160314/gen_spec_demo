@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Start-Process *)",
+      "Bash(cmd.exe *)",
+      "PowerShell(Start-Process \"output/my_doc/index.html\")",
+      "Bash(grep -c '```' output/my_doc2/01.html)",
+      "Bash(grep -c '```' output/my_doc4/01.html)",
+      "PowerShell(Start-Process \"output/my_doc4/index.html\")",
+      "Read(//mnt/c/Users/wudi/Work/**)",
+      "Read(//c/Users/wudi/Work/temp/**)",
+      "PowerShell(Start-Process \"output/ucie_doc/index.html\")",
+      "PowerShell(& \"C:\\\\Users\\\\wudi\\\\Work\\\\temp\\\\gen_spec_demo\\\\setup.bat\")",
+      "Bash(.venv\\\\Scripts\\\\python.exe -m streamlit run src/web_ui.py --server.port 8501)",
+      "PowerShell(& \"C:\\\\Users\\\\wudi\\\\Work\\\\temp\\\\gen_spec_demo\\\\.venv\\\\Scripts\\\\python.exe\" -m streamlit run \"C:\\\\Users\\\\wudi\\\\Work\\\\temp\\\\gen_spec_demo\\\\src\\\\web_ui.py\" --server.port 8501)",
+      "Bash(Get-ChildItem -Recurse -Depth 3)",
+      "Bash(Select-Object Mode, Length, Name, FullName)",
+      "Bash(Test-Path .env)",
+      "Bash(Get-Content .env -ErrorAction SilentlyContinue)",
+      "Bash(Test-Path .venv)",
+      "Bash(.venv/Scripts/python.exe *)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

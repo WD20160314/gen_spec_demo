@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{SPEC_TITLE}} - 目录</title>
+    <style>
+    @import url('https://fonts.loli.net/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;600;700;800&display=swap');
+/*
+ * INDEX TEMPLATE — customization points:
+ * 1. Same color vars as chapter-template.html — keep in sync
+ * 2. Replace {{PLACEHOLDERS}} with spec-specific values
+ * 3. catalog-grid uses 4-column layout; append section-header for appendix divider
+ * 4. card-points: 3 bullet points max per card for visual consistency
+ */
+:root{--primary:#6366f1;--primary-dark:#4f46e5;--primary-light:#818cf8;--accent:#7c3aed;--accent-light:#c4b5fd;--gradient-main:linear-gradient(135deg,#6366f1,#8b5cf6);--gradient-soft:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#a78bfa 100%);--gradient-header:linear-gradient(135deg,#6366f1,#8b5cf6,#a78bfa);--bg-page:#f6f8fa;--bg-white:#ffffff;--bg-gray-50:#f8f9fb;--bg-gray-100:#f0f2f5;--bg-accent-50:#f5f3ff;--text-primary:#1f2937;--text-secondary:#4b5563;--text-muted:#9ca3af;--border-light:#e5e7eb;--shadow-sm:0 1px 2px rgba(0,0,0,0.04);--shadow-card:0 1px 3px rgba(0,0,0,0.05),0 1px 2px rgba(0,0,0,0.03);--shadow-card-hover:0 4px 12px rgba(99,102,241,0.12),0 2px 4px rgba(0,0,0,0.04);--radius-sm:6px;--radius-md:10px;--radius-lg:12px;--radius-xl:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg-page);color:var(--text-primary);font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px;-webkit-font-smoothing:antialiased}
+.catalog-container{max-width:900px;margin:0 auto;padding:0 24px 30px}
+.catalog-hero{text-align:center;padding:30px 30px 22px;background:var(--gradient-header);border-radius:0 0 var(--radius-xl) var(--radius-xl);margin-bottom:20px;position:relative;overflow:hidden}
+.catalog-hero::before{content:'';position:absolute;top:-50%;right:-15%;width:260px;height:260px;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 70%);border-radius:50%}
+.catalog-hero::after{content:'';position:absolute;bottom:-40%;left:-8%;width:180px;height:180px;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%);border-radius:50%}
+.catalog-hero h1{font-size:26px;font-weight:700;color:#fff;letter-spacing:1px;margin-bottom:8px;position:relative;z-index:1}
+.catalog-hero .subtitle{color:rgba(255,255,255,0.85);font-size:16px;font-weight:400;letter-spacing:2px;position:relative;z-index:1}
+.stats-bar{display:flex;justify-content:center;gap:24px;padding:14px 20px;background:var(--bg-white);border:1px solid var(--border-light);border-radius:var(--radius-lg);margin-bottom:16px;box-shadow:var(--shadow-card);flex-wrap:wrap}
+.stats-item{text-align:center}.stats-number{font-size:22px;font-weight:700;color:var(--primary);line-height:1.2}.stats-label{font-size:12px;color:var(--text-muted);letter-spacing:0.5px}
+.course-info{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--bg-white);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow-card)}
+.course-info-item{padding:12px 14px;text-align:center;border-right:1px solid var(--border-light)}.course-info-item:last-child{border-right:none}
+.course-info-icon{font-size:22px;margin-bottom:6px}.course-info-label{font-size:12px;font-weight:700;color:var(--primary);letter-spacing:1.5px;margin-bottom:4px}.course-info-value{font-size:14px;color:var(--text-secondary);line-height:1.4}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.catalog-card-link{text-decoration:none;color:inherit;display:block}.catalog-card-link:visited{color:inherit}
+.catalog-card{background:var(--bg-white);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:14px 14px 10px;transition:all 0.2s ease;box-shadow:var(--shadow-card);display:flex;flex-direction:column;height:100%}
+.catalog-card:hover{border-color:rgba(99,102,241,0.35);box-shadow:var(--shadow-card-hover);transform:translateY(-2px)}
+.card-number{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:var(--bg-accent-50);color:var(--primary-dark);font-size:12px;font-weight:700;margin-bottom:6px;flex-shrink:0}
+.card-number.appendix{background:#fef3c7;color:#b45309}
+.card-title{font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:6px;line-height:1.35;min-height:38px}
+.card-points{list-style:none;padding:0;margin:0 0 6px 0;flex-grow:1}
+.card-points li{font-size:12px;color:var(--text-secondary);line-height:1.4;padding:1px 0 1px 14px;position:relative}
+.card-points li::before{content:'▸';position:absolute;left:0;color:var(--primary);font-size:12px;font-weight:700}
+.card-action{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--primary);padding:4px 14px;border-radius:4px;margin-top:6px;transition:background 0.2s;text-align:center}
+.catalog-card:hover .card-action{background:var(--primary-dark)}
+.page-footer{text-align:center;padding:28px 0 16px 0;color:var(--text-muted);font-size:12px;letter-spacing:1px;border-top:1px solid var(--border-light);margin-top:24px}
+.section-header{font-size:14px;font-weight:700;color:var(--accent);padding:8px 0 2px 0;margin-top:8px;letter-spacing:1px;grid-column:1/-1}
+@media(max-width:768px){.catalog-grid{grid-template-columns:repeat(2,1fr)}.course-info{grid-template-columns:repeat(2,1fr)}}
+    </style>
+</head>
+<body>
+<div class="catalog-container">
+
+<!-- HERO: Replace with spec title -->
+<div class="catalog-hero">
+    <h1>{{SPEC_TITLE}}</h1>
+    <div class="subtitle">{{SPEC_SUBTITLE}}</div>
+</div>
+
+<!-- STATS: Replace with actual counts -->
+<div class="stats-bar">
+    <div class="stats-item"><div class="stats-number">{{CHAPTER_COUNT}}</div><div class="stats-label">完整章节</div></div>
+    <div class="stats-item"><div class="stats-number">{{PAGE_COUNT}}</div><div class="stats-label">原规范页数</div></div>
+    <div class="stats-item"><div class="stats-number">{{DIAGRAM_COUNT}}+</div><div class="stats-label">架构图解</div></div>
+    <div class="stats-item"><div class="stats-number">{{TECH_COUNT}}</div><div class="stats-label">{{TECH_LABEL}}</div></div>
+</div>
+
+<!-- INFO GRID: Replace with spec context -->
+<div class="course-info">
+    <div class="course-info-item"><div class="course-info-icon">{{ICON_1}}</div><div class="course-info-label">{{INFO_LABEL_1}}</div><div class="course-info-value">{{INFO_VALUE_1}}</div></div>
+    <div class="course-info-item"><div class="course-info-icon">{{ICON_2}}</div><div class="course-info-label">{{INFO_LABEL_2}}</div><div class="course-info-value">{{INFO_VALUE_2}}</div></div>
+    <div class="course-info-item"><div class="course-info-icon">{{ICON_3}}</div><div class="course-info-label">{{INFO_LABEL_3}}</div><div class="course-info-value">{{INFO_VALUE_3}}</div></div>
+    <div class="course-info-item"><div class="course-info-icon">{{ICON_4}}</div><div class="course-info-label">{{INFO_LABEL_4}}</div><div class="course-info-value">{{INFO_VALUE_4}}</div></div>
+</div>
+
+<!-- CATALOG GRID: One card per chapter -->
+<!-- Pattern for each card:
+<a href="{{FILE}}" class="catalog-card-link">
+<div class="catalog-card">
+    <div class="card-number {{APPENDIX_CLASS}}">{{CARD_NUM}}</div>
+    <div class="card-title">{{CARD_TITLE}}</div>
+    <ul class="card-points">
+        <li>{{CARD_POINT_1}}</li>
+        <li>{{CARD_POINT_2}}</li>
+        <li>{{CARD_POINT_3}}</li>
+    </ul>
+    <div class="card-action">{{CARD_ACTION}}</div>
+</div>
+</a>
+-->
+<!-- Appendices divider: <div class="section-header">附录</div> -->
+<!-- Appendix cards use: <div class="card-number appendix">{{LETTER}}</div> -->
+
+<div class="catalog-grid">
+    <!-- CHAPTER CARDS GO HERE -->
+</div>
+
+<div class="page-footer">© {{YEAR}} {{SPEC_NAME}} | 仅供学习使用</div>
+</div>
+</body>
+</html>
